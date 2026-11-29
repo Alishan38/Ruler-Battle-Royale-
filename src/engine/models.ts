@@ -78,6 +78,7 @@ export interface SoldierRig {
   backpackMesh: THREE.Group;
   slungRifleGroup?: THREE.Group;
   faceRig?: SoldierFaceRig;
+  clothSashTails?: THREE.Mesh[];
 }
 
 // Cached procedural textures
@@ -1476,6 +1477,7 @@ export function createSoldierModel(opts: {
   pelvis.add(buckle);
 
   // Flowing draped orange fabric sash at right hip (-X side)
+  let clothSashTails: THREE.Mesh[] | undefined;
   if (hero) {
     const sashMat = new THREE.MeshPhysicalMaterial({
       color: 0xea580c,
@@ -1494,6 +1496,7 @@ export function createSoldierModel(opts: {
     tailB.position.set(-0.148, -0.074, 0.088);
     tailB.rotation.set(0.1, -1.05, -0.06);
     pelvis.add(knot, tailA, tailB);
+    clothSashTails = [tailA, tailB];
   }
 
   // Anatomical Sculpted Torso (Pectorals, Waist, Lats, Shoulders)
@@ -2197,6 +2200,7 @@ export function createSoldierModel(opts: {
     helmetMesh,
     backpackMesh,
     slungRifleGroup,
+    clothSashTails,
     faceRig: {
       headMesh: cranium,
       blendWeights: createDefaultBlendShapeWeights(),

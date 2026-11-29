@@ -1585,5 +1585,21 @@ export function updateSoldierMotion(
   rig.leftArm.rotation.set(lArmX, lArmY, lArmZ);
   rig.leftForearm.rotation.set(lElbowX, 0, 0);
 
+  // Dynamic cloth physics simulation reacting to movement speed, acceleration and environment wind
+  if (rig.clothSashTails && rig.clothSashTails.length > 0) {
+    const spd = input.speed;
+    const windX = Math.sin(time * 2.8) * 0.28 + 0.35;
+    const windZ = Math.cos(time * 2.2) * 0.22;
+    for (let i = 0; i < rig.clothSashTails.length; i++) {
+      const tail = rig.clothSashTails[i];
+      const baseRotX = i === 0 ? 0.06 : 0.1;
+      const baseRotZ = i === 0 ? -0.1 : -0.06;
+      const targetRotX = baseRotX + spd * 0.08 + Math.sin(time * 4.8 + i * 1.5) * 0.15 + windX * 0.2;
+      const targetRotZ = baseRotZ + Math.cos(time * 3.6 + i * 1.2) * 0.18 + windZ * 0.14;
+      tail.rotation.x = THREE.MathUtils.damp(tail.rotation.x, targetRotX, 12, dt);
+      tail.rotation.z = THREE.MathUtils.damp(tail.rotation.z, targetRotZ, 12, dt);
+    }
+  }
+
   updateFacialExpressions(rig, state, input);
 }

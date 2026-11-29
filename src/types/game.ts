@@ -12,7 +12,7 @@ export type ScreenId =
 export type QueueMode = 'solo' | 'duo' | 'squad';
 export type MatchRuleType = 'unranked' | 'ranked' | 'tdm' | 'zombies' | 'training';
 export type MapId = 'registan_green' | 'desert_registan' | 'land_of_survival' | 'angangach';
-export type MatchPhase = 'waiting' | 'plane' | 'freefall' | 'parachute' | 'combat' | 'ended';
+export type MatchPhase = 'waiting' | 'plane' | 'freefall' | 'parachute' | 'combat' | 'killcam' | 'ended';
 export type DifficultyLevel = 'easy' | 'normal' | 'hard';
 export type GraphicsQuality = 'low' | 'medium' | 'high' | 'ultra';
 export type TimeOfDayMode = 'dynamic' | 'dawn' | 'noon' | 'sunset' | 'night';
@@ -239,6 +239,7 @@ export interface MatchHudSnapshot {
   reloadProgress: number; // 0..1 when reloading
   healingProgress: number; // 0..1 when healing
   emoting: string | null;
+  killcamActive: boolean;
 }
 
 export interface MatchResultSummary {

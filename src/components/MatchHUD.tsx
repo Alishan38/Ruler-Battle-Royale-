@@ -766,6 +766,15 @@ export const MatchHUD: React.FC<MatchHUDProps> = ({
             {hud.mapMarker && <MapPin className="w-3 h-3 text-amber-400" />}
           </div>
 
+          {(hud.phase === 'killcam' || hud.killcamActive) && (
+            <div className="absolute top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center animate-pulse pointer-events-none">
+              <div className="bg-rose-950/90 border-2 border-rose-500 text-rose-200 px-6 py-2 rounded shadow-2xl text-center">
+                <div className="font-display font-extrabold text-sm uppercase tracking-widest text-rose-400">Kill Cam Replay</div>
+                <div className="text-xs text-slate-300 font-mono mt-0.5">Attacker Perspective</div>
+              </div>
+            </div>
+          )}
+
           {hud.phase === 'waiting' && (
             <div className="pointer-events-auto flex items-center gap-3 bg-slate-950/80 border border-amber-500/60 px-4 py-1">
               <div className="text-center">

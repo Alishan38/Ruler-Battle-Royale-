@@ -239,6 +239,8 @@ export class GameEngine {
   private safeZone: SafeZoneState = createInitialSafeZone(840);
   private zoneRingMesh: THREE.Mesh | null = null;
   private airdropSpawned = false;
+  private lastAttackerId: string | null = null;
+  private killCamTimer = 0;
 
   // Player state
   private playerRig: SoldierRig | null = null;
@@ -2339,6 +2341,24 @@ export class GameEngine {
     this.recoilKick = THREE.MathUtils.damp(this.recoilKick, 0, 14, dt);
     this.recoilSpread = THREE.MathUtils.damp(this.recoilSpread, 0, 8, dt);
 
+    // Kill Cam Replay Phase
+    if (this.matchPhase === 'killcam') {
+      this.killCamTimer -= dt;
+      const killer = this.bots.find((b) => b.id === this.lastAttackerId) ?? this.bots.find((b) => b.teamId !== 0 && !b.dead) ?? null;
+      if (killer) {
+        const camDist = 4.2;
+        const cx = killer.x - Math.sin(killer.yaw) * camDist;
+        const cz = killer.z - Math.cos(killer.yaw) * camDist;
+        const cy = killer.y + 2.2;
+        this.camera.position.set(cx, cy, cz);
+        this.camera.lookAt(killer.x, killer.y + 1.1, killer.z);
+      }
+      if (this.killCamTimer <= 0) {
+        this.finishMatch(false);
+      }
+      return;
+    }
+
     // Waiting Lobby countdown
     if (this.matchPhase === 'waiting') {
       const prevSec = Math.ceil(this.waitingTimer);
@@ -3597,12 +3617,20 @@ export class GameEngine {
         this.callbacks.onToast(`Eliminated by ${sourceName} — Respawning!`);
         return;
       }
-      this.playerAnimController?.triggerDeathRagdoll(
-        hitSrcX !== undefined ? this.px - hitSrcX : 0,
-        hitSrcZ !== undefined ? this.pz - hitSrcZ : -1,
-        attacker ? 1.25 : 0.7,
-        false,
-      );
+      if (this.matchPhase !== 'killcam') {
+        const killer = attacker ?? this.bots.find((b) => b.teamId !== 0 && !b.dead) ?? null;
+        this.lastAttackerId = killer?.id || null;
+        this.matchPhase = 'killcam';
+        this.killCamTimer = 3.5;
+        this.callbacks.onToast(`Eliminated by ${sourceName} — Kill Cam Replay`);
+        this.playerAnimController?.triggerDeathRagdoll(
+          hitSrcX !== undefined ? this.px - hitSrcX : 0,
+          hitSrcZ !== undefined ? this.pz - hitSrcZ : -1,
+          attacker ? 1.25 : 0.7,
+          false,
+        );
+        return;
+      }
       this.finishMatch(false);
     }
   }
@@ -4436,6 +4464,7 @@ export class GameEngine {
       reloadProgress: this.reloadTimer > 0 ? 1 - this.reloadTimer / Math.max(0.1, this.reloadDuration) : 0,
       healingProgress: this.healTimer > 0 ? 1 - this.healTimer / Math.max(0.1, this.healDuration) : 0,
       emoting: this.activeEmote,
+      killcamActive: this.matchPhase === 'killcam',
     });
   }
 

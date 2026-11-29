@@ -90,6 +90,7 @@ const INITIAL_HUD: MatchHudSnapshot = {
   reloadProgress: 0,
   healingProgress: 0,
   emoting: null,
+  killcamActive: false,
 };
 
 export default function App() {
