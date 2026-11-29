@@ -1,0 +1,9 @@
+{
+  "appId": "com.registan.royale",
+  "appName": "Registan Royale",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
