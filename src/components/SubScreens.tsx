@@ -343,6 +343,28 @@ export const SettingsScreen: React.FC<{
             </div>
           </div>
 
+          <div className="pt-1">
+            <label className="block text-xs text-slate-300 mb-1">Weather Condition</label>
+            <div className="grid grid-cols-3 gap-1">
+              {(['dynamic', 'clear', 'cloudy', 'rain', 'fog', 'sandstorm'] as const).map((w) => (
+                <button
+                  key={w}
+                  onClick={() => {
+                    soundEngine.playUiClick();
+                    onUpdate((p) => ({ ...p, weatherMode: w }));
+                  }}
+                  className={`py-1 text-[10px] font-bold uppercase cursor-pointer ${
+                    (settings.weatherMode || 'dynamic') === w
+                      ? 'bg-amber-500 text-slate-950'
+                      : 'bg-slate-950 text-slate-300 border border-slate-700'
+                  }`}
+                >
+                  {w === 'dynamic' ? 'Cycle' : w}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="flex items-center justify-between text-xs">
             <span className="text-slate-300">Show FPS Counter</span>
             <button

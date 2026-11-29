@@ -39,6 +39,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   shadows: true,
   viewDistance: 'far',
   timeOfDayMode: 'dynamic',
+  weatherMode: 'dynamic',
   showFps: true,
   masterVolume: 0.8,
   musicVolume: 0.5,

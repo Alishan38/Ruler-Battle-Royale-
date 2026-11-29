@@ -16,6 +16,8 @@ export type MatchPhase = 'waiting' | 'plane' | 'freefall' | 'parachute' | 'comba
 export type DifficultyLevel = 'easy' | 'normal' | 'hard';
 export type GraphicsQuality = 'low' | 'medium' | 'high' | 'ultra';
 export type TimeOfDayMode = 'dynamic' | 'dawn' | 'noon' | 'sunset' | 'night';
+export type WeatherState = 'clear' | 'cloudy' | 'rain' | 'fog' | 'sandstorm';
+export type WeatherMode = 'dynamic' | WeatherState;
 
 export type WeaponId =
   | 'fists'
@@ -240,6 +242,7 @@ export interface MatchHudSnapshot {
   healingProgress: number; // 0..1 when healing
   emoting: string | null;
   killcamActive: boolean;
+  weather?: WeatherState;
 }
 
 export interface MatchResultSummary {
@@ -287,6 +290,7 @@ export interface GameSettings {
   shadows: boolean;
   viewDistance: 'near' | 'medium' | 'far';
   timeOfDayMode: TimeOfDayMode;
+  weatherMode?: WeatherMode;
   showFps: boolean;
   masterVolume: number;
   musicVolume: number;
