@@ -3,7 +3,9 @@
   "appName": "Registan Royale",
   "webDir": "dist",
   "bundledWebRuntime": false,
+  "orientation": "landscape",
   "android": {
-    "allowMixedContent": false
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": true
   }
 }

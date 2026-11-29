@@ -35,37 +35,11 @@ jobs:
 
       - name: Install Capacitor & Add Android
         run: |
+          rm -rf android
           npm install --save @capacitor/core@7 @capacitor/android@7
           npm install --save-dev @capacitor/cli@7
           npx cap add android
           npx cap sync android
-
-      - name: Configure Landscape Orientation & Fullscreen Safely
-        run: |
-          node -e '
-            const fs = require("fs");
-            const manifestPath = "android/app/src/main/AndroidManifest.xml";
-            if (fs.existsSync(manifestPath)) {
-              let xml = fs.readFileSync(manifestPath, "utf8");
-              if (!xml.includes("screenOrientation")) {
-                xml = xml.replace(
-                  "android:name=\".MainActivity\"",
-                  "android:name=\".MainActivity\"\n            android:screenOrientation=\"landscape\"\n            android:configChanges=\"orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode\""
-                );
-                fs.writeFileSync(manifestPath, xml, "utf8");
-                console.log("Updated AndroidManifest.xml successfully.");
-              }
-            }
-            const stylesPath = "android/app/src/main/res/values/styles.xml";
-            if (fs.existsSync(stylesPath)) {
-              let styles = fs.readFileSync(stylesPath, "utf8");
-              if (!styles.includes("windowFullscreen")) {
-                styles = styles.replace("</style>", "    <item name=\"android:windowFullscreen\">true</item>\n</style>");
-                fs.writeFileSync(stylesPath, styles, "utf8");
-                console.log("Updated styles.xml successfully.");
-              }
-            }
-          '
 
       - name: Build Debug APK with Gradle
         working-directory: android
